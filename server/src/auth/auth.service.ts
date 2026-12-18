@@ -54,9 +54,9 @@ export class AuthService {
 
             if (user === null)
                 return { message: "There is no such Student in the record!", status: false };
-        
-            if(user.active === true)
-                return {message:"User Already Sign in Please visit the Login page.",status:false}
+
+            if (user.active === true)
+                return { message: "User Already Sign in Please visit the Login page.", status: false }
 
             await this.userClient.emit({ cmd: 'sendCreatorCode' }, makeCreatorCodedto)
             return { message: "Email Sent Successfully! ", status: true }
@@ -122,61 +122,61 @@ export class AuthService {
 
     async resetPassword(data: ResetPasswordDTO) {
 
-    const { email, role, newPassword } = data;
+        const { email, role, newPassword } = data;
 
-    // 1. Check whether OTP verification was completed
-   
-    const checkVerfication:any= await this.userClient.send({cmd:"forgot-password-otp-verfication"},{...this.forgotPasswordOTP})
+        // 1. Check whether OTP verification was completed
 
-    if(checkVerfication.status === false)
-     return checkVerfication
+        const checkVerfication: any = await this.userClient.send({ cmd: "forgot-password-otp-verfication" }, { ...this.forgotPasswordOTP })
 
-    // 2. Find the correct user
-    let user;
+        if (checkVerfication.status === false)
+            return checkVerfication
 
-    if (role === 'student') {
+        // 2. Find the correct user
+        let user;
 
-        user = await this.studentRepo.findOne({
-            where: { email }
-        });
+        if (role === 'student') {
 
-    } else if (role === 'teacher') {
+            user = await this.studentRepo.findOne({
+                where: { email }
+            });
 
-        user = await this.teacherRepo.findOne({
-            where: { email }
-        });
+        } else if (role === 'teacher') {
 
-    } else {
+            user = await this.teacherRepo.findOne({
+                where: { email }
+            });
 
-        throw new UnauthorizedException('Invalid account role.');
+        } else {
 
+            throw new UnauthorizedException('Invalid account role.');
+
+        }
+
+        if (!user) {
+            throw new NotFoundException('User not found.');
+        }
+
+        // 3. Hash the new password
+        const hashedPassword = await hashPassword(newPassword)
+
+        // 4. Update the password
+        user.password = hashedPassword;
+
+        if (role === 'student') {
+            await this.studentRepo.save(user);
+        } else {
+            await this.teacherRepo.save(user);
+        }
+
+        // 5. Delete verification and OTP keys
+        // await this.redis.del(verificationKey);
+        // await this.redis.del(`ForgotPassword:${role}:${email}`);
+
+        return {
+            status: true,
+            message: 'Password reset successfully.'
+        };
     }
-
-    if (!user) {
-        throw new NotFoundException('User not found.');
-    }
-
-    // 3. Hash the new password
-    const hashedPassword = await hashPassword(newPassword)
-
-    // 4. Update the password
-    user.password = hashedPassword;
-
-    if (role === 'student') {
-        await this.studentRepo.save(user);
-    } else {
-        await this.teacherRepo.save(user);
-    }
-
-    // 5. Delete verification and OTP keys
-    // await this.redis.del(verificationKey);
-    // await this.redis.del(`ForgotPassword:${role}:${email}`);
-
-    return {
-        status: true,
-        message: 'Password reset successfully.'
-    };
-}
 
     async checkForgotPasswordOTP(checkForgotPasswordOTP: checkFrogotPasswordOTP) {
         try {

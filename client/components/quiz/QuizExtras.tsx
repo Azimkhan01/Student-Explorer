@@ -261,7 +261,7 @@ export function AvatarLeaderboard({
                 </span>
                 <AvatarBadge avatar={e.avatar} name={e.username} size={40} />
                 <div className="min-w-0 flex-1">
-                  <p className="truncate font-semibold">
+                  <p className="truncate font-semibold ">
                     {e.username}
                     {mine && (
                       <span className="ml-2 rounded-full bg-blue-600 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-white">
@@ -322,10 +322,10 @@ export function AvatarPodium({ entries }: { entries: RankedEntry[] }) {
           className="flex w-24 flex-col items-center sm:w-28"
         >
           <AvatarBadge avatar={e.avatar} name={e.username} size={e.rank === 1 ? 64 : 52} />
-          <p className="mt-1 w-full truncate text-center text-sm font-semibold">
+          <p className="mt-1 w-full truncate text-center text-sm font-semibold text-white">
             {e.username}
           </p>
-          <p className="text-xs text-gray-500">{e.score} pts</p>
+          <p className="text-xs text-gray-400">{e.score} pts</p>
           <motion.div
             initial={{ height: 0 }}
             animate={{ height: heights[e.rank] }}

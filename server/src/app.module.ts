@@ -15,8 +15,9 @@ import { ExamModule } from './exam/exam.module.js';
 import { ExamResultModule } from './exam-result/exam-result.module.js';
 import { StudentExamResultModule } from './student-exam-result/student-exam-result.module.js';
 import { QuickzyModule } from './quickzy/quickzy.module.js';
-import * as Entities from './entity/index.js';
+import { Entities } from './entity/index.js';
 import { RedisModule } from './utils/redis/redis.module.js';
+import { NotesModule } from './notes/notes.module.js';
 
 @Module({
   imports: [
@@ -31,7 +32,7 @@ import { RedisModule } from './utils/redis/redis.module.js';
       username: 'postgres',
       password: 'admin',
       database: 'learning',
-      entities: Object.values(Entities),
+      entities: Entities,
       synchronize: true,
     }),
     SocketModule,
@@ -45,7 +46,8 @@ import { RedisModule } from './utils/redis/redis.module.js';
     ExamResultModule,
     StudentExamResultModule,
     QuickzyModule,
-    RedisModule
+    RedisModule,
+    NotesModule
   ],
 
   controllers: [AppController],

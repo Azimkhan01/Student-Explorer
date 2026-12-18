@@ -1,9 +1,9 @@
-import React from 'react'
-
-function AdminDashboard() {
+import AdminDashboard from '@/components/admin/dashboard/AdminDashboard'
+import Link from 'next/link'
+function page() {
   return (
-    <div>Admin - Dashboard</div>
+    <Link href={'/admin/dashboard/notes'} >Notes </Link>
   )
 }
 
-export default AdminDashboard
+export default page

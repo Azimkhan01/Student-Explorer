@@ -17,6 +17,7 @@ import {
   UserRound,
   SquareCheckBig,
   Zap,
+  EllipsisVertical,
 } from "lucide-react";
 
 const iconMap = {
@@ -29,6 +30,7 @@ const iconMap = {
   "user-round": UserRound,
   "square-check-big": SquareCheckBig,
   zap: Zap,
+  "ellipsis-vertical":EllipsisVertical
 };
 
 interface NavbarLink {

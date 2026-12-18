@@ -1,98 +1,62 @@
+"use client";
 
-'use client';
-
-import React from 'react';
-import Link from 'next/link';
-import { Home, LogIn, ArrowLeft, Compass } from 'lucide-react';
+import React from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { ArrowLeft, Home, LogIn } from "lucide-react";
 
 export default function NotFound() {
-    return (
-        <main className="relative min-h-screen overflow-hidden bg-[#050b1f] flex items-center justify-center px-6 py-12 text-white">
+  const router = useRouter();
 
-            {/* Background Effects */}
-            <div className="absolute inset-0 pointer-events-none">
-                <div className="absolute -top-40 -left-40 w-96 h-96 bg-blue-600/20 blur-[120px] rounded-full" />
-                <div className="absolute -bottom-40 -right-40 w-96 h-96 bg-purple-600/20 blur-[120px] rounded-full" />
+  return (
+    <main className="flex min-h-screen flex-col items-center justify-center bg-blue-600 px-6 py-24 text-zinc-100 selection:bg-zinc-800 selection:text-zinc-100">
+      <div className="w-full max-w-md">
+        {/* Status Code */}
+        <p className="font-mono text-sm font-medium text-zinc-100">404</p>
 
-                <div
-                    className="absolute inset-0 opacity-[0.04]"
-                    style={{
-                        backgroundImage:
-                            'linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px)',
-                        backgroundSize: '45px 45px',
-                    }}
-                />
-            </div>
+        {/* Heading */}
+        <h1 className="mt-3 text-3xl font-semibold tracking-tight text-zinc-100 sm:text-4xl">
+          Page not found
+        </h1>
 
-            {/* Main Content */}
-            <div className="relative z-10 w-full max-w-2xl text-center">
+        {/* Copy */}
+        <p className="mt-4 text-sm leading-relaxed text-zinc-100">
+          We couldn’t find the page you’re looking for. It might have been
+          moved, deleted, or the URL could be slightly off.
+        </p>
 
-                {/* Icon */}
-                <div className="mx-auto mb-8 flex h-20 w-20 items-center justify-center rounded-3xl border border-blue-400/20 bg-blue-500/10 shadow-[0_0_60px_rgba(59,130,246,0.15)]">
-                    <Compass className="h-10 w-10 text-blue-400" />
-                </div>
+        {/* Divider */}
+        <hr className="my-8 border-zinc-800/80" />
 
-                {/* 404 */}
-                <div className="relative">
-                    <h1 className="select-none text-[120px] sm:text-[180px] font-black leading-none tracking-tighter bg-gradient-to-b from-white via-blue-200 to-blue-500 bg-clip-text text-transparent">
-                        404
-                    </h1>
+        {/* Primary Actions */}
+        <div className="flex flex-col gap-3 sm:flex-row">
+          <Link
+            href="/"
+            className="inline-flex h-10 items-center justify-center gap-2 rounded-md bg-zinc-100 px-4 text-sm font-medium text-zinc-900 transition-colors hover:bg-zinc-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#09090b]"
+          >
+            <Home className="h-4 w-4" />
+            Back to home
+          </Link>
 
-                    <div className="absolute inset-0 -z-10 blur-3xl opacity-20 text-blue-500 text-[120px] sm:text-[180px] font-black">
-                        404
-                    </div>
-                </div>
+          <Link
+            href="/login"
+            className="inline-flex h-10 items-center justify-center gap-2 rounded-md border border-blue-500/40 bg-transparent px-4 text-sm font-medium text-blue-300 transition-colors hover:border-blue-400 hover:bg-blue-500/10 hover:text-blue-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0f1c]"
+          >
+            <LogIn className="h-4 w-4" />
+            Sign in
+          </Link>
+        </div>
 
-                {/* Heading */}
-                <h2 className="mt-5 text-2xl sm:text-4xl font-bold tracking-tight">
-                    Lost in the digital space?
-                </h2>
-
-                <p className="mx-auto mt-4 max-w-md text-sm sm:text-base leading-7 text-slate-400">
-                    Oops! The page you're looking for doesn't exist,
-                    has been moved, or you may have followed an
-                    incorrect link.
-                </p>
-
-                {/* Divider */}
-                <div className="mx-auto my-9 h-px w-24 bg-gradient-to-r from-transparent via-blue-500 to-transparent" />
-
-                {/* Actions */}
-                <div className="flex flex-col sm:flex-row justify-center gap-4">
-
-                    <Link
-                        href="/"
-                        className="group flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-7 py-3.5 font-semibold shadow-lg shadow-blue-600/20 transition-all duration-300 hover:-translate-y-1 hover:bg-blue-500 hover:shadow-blue-500/30"
-                    >
-                        <Home size={19} />
-                        Go to Home
-                    </Link>
-
-                    <Link
-                        href="/login"
-                        className="group flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-7 py-3.5 font-semibold text-slate-200 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-blue-400/40 hover:bg-blue-500/10"
-                    >
-                        <LogIn size={19} />
-                        Go to Login
-                    </Link>
-
-                </div>
-
-                {/* Back Button */}
-                <button
-                    onClick={() => window.history.back()}
-                    className="mt-8 inline-flex items-center gap-2 text-sm text-slate-500 transition-colors hover:text-blue-400"
-                >
-                    <ArrowLeft size={16} />
-                    Take me back
-                </button>
-
-                {/* Footer */}
-                <div className="mt-16 text-xs tracking-widest text-slate-600 uppercase">
-                    Something went wrong? Let's get you back on track.
-                </div>
-
-            </div>
-        </main>
-    );
+        {/* Secondary Action */}
+        <button
+          type="button"
+          onClick={() => router.back()}
+          className="mt-8 inline-flex items-center gap-1.5 text-sm text-zinc-100 transition-colors hover:text-blue-300"
+        >
+          <ArrowLeft className="h-3.5 w-3.5" />
+          Go back to previous page
+        </button>
+      </div>
+    </main>
+  );
 }

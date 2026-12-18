@@ -16,9 +16,9 @@ export const teacherNavbarLinks = [
     logo: "file-chart-column",
   },
   {
-    name: "Profile",
-    link: "/teacher/profile",
-    logo: "user-round",
+    name: "MCQ",
+    link: "/teacher/mcq",
+    logo: "ellipsis-vertical",
   },
   {
     name: "Quickzy",
